@@ -51,3 +51,8 @@ without touching the original proxy settings.
   MaterialDesign layout; they now render with the dark MaterialDesign theme.
 - Built-in update (`AmazTool` + `UpdateService`) is still the upstream code; updating the GUI
   would replace this exe with the official one.
+
+## Portable shortcut
+
+`v2rayN (v2 Tun UI).lnk` in the folder root launches `run\v2rayN.exe` relative to the shortcut's own folder (its stored absolute target is a non-existent placeholder, so Windows falls back to the stored relative path `.\run\v2rayN.exe`). Copy the whole folder anywhere; the shortcut still runs the local copy.
+
