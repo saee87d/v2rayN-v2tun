@@ -13,6 +13,7 @@ public partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
+        SmoothScroll.Enable(settingsScroll);
     }
 
     public void Attach(MainWindowViewModel vm)

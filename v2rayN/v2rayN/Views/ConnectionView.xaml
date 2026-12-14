@@ -48,6 +48,7 @@
         </Border>
 
         <ScrollViewer
+            x:Name="mainScroll"
             Grid.Row="1"
             HorizontalScrollBarVisibility="Disabled"
             VerticalScrollBarVisibility="Auto">
@@ -95,13 +96,28 @@
                                 Fill="{StaticResource V2ConnectIconBrush}"
                                 Stretch="Fill"
                                 Visibility="Collapsed" />
-                            <Path
-                                x:Name="iconPlay"
-                                Width="24"
-                                Height="28"
-                                Data="M0,0 L24,14 L0,28 Z"
-                                Fill="{StaticResource V2ConnectIconBrush}"
-                                Stretch="Fill" />
+                            <!--  Power / stop icon shown while disconnected: optically centred inside the circle  -->
+                            <Viewbox
+                                x:Name="iconPower"
+                                Width="34"
+                                Height="34"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                                <Canvas Width="32" Height="32">
+                                    <Path
+                                        Data="M16,4.2 L16,15.2"
+                                        Stroke="#FF07111F"
+                                        StrokeEndLineCap="Round"
+                                        StrokeStartLineCap="Round"
+                                        StrokeThickness="3.2" />
+                                    <Path
+                                        Data="M8.7,8.4 A11.5,11.5 0 1 0 23.3,8.4"
+                                        Stroke="#FF07111F"
+                                        StrokeEndLineCap="Round"
+                                        StrokeStartLineCap="Round"
+                                        StrokeThickness="3.2" />
+                                </Canvas>
+                            </Viewbox>
                         </Grid>
                     </Button>
                 </Border>
@@ -119,11 +135,13 @@
                             VerticalAlignment="Center"
                             FontSize="19"
                             Foreground="{StaticResource V2TextPrimaryBrush}"
-                            Text="Disconnected" />
+                            Text="Not connected" />
                         <Path
+                            x:Name="iconPillChevron"
                             Width="9"
                             Height="14"
                             Margin="10,0,0,0"
+                            Visibility="Collapsed"
                             VerticalAlignment="Center"
                             Data="M0,0 L6,7 L0,14"
                             Stroke="{StaticResource V2AccentBrush}"
@@ -526,7 +544,9 @@
                 Width="300"
                 MaxHeight="420"
                 Style="{StaticResource V2MenuPopupBorderStyle}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer
+                    x:Name="groupsScroll"
+                    VerticalScrollBarVisibility="Auto">
                     <ScrollViewer.Resources>
                         <Style BasedOn="{StaticResource V2ScrollBarStyle}" TargetType="{x:Type ScrollBar}" />
                     </ScrollViewer.Resources>

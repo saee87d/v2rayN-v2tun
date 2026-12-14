@@ -19,6 +19,8 @@ public partial class ConnectionView : UserControl
     public ConnectionView()
     {
         InitializeComponent();
+        SmoothScroll.Enable(mainScroll);
+        SmoothScroll.Enable(groupsScroll);
         _timer.Tick += (_, _) => UpdateTimerText();
         Loaded += (_, _) => UpdateConnectionUi();
     }
@@ -133,8 +135,10 @@ public partial class ConnectionView : UserControl
 
         var connected = _statusBar.BlSystemProxySet;
         iconPause.Visibility = connected ? Visibility.Visible : Visibility.Collapsed;
-        iconPlay.Visibility = connected ? Visibility.Collapsed : Visibility.Visible;
-        txtConnectionState.Text = connected ? "Connected" : "Disconnected";
+        iconPower.Visibility = connected ? Visibility.Collapsed : Visibility.Visible;
+        iconPillChevron.Visibility = connected ? Visibility.Visible : Visibility.Collapsed;
+        txtConnectionState.Text = connected ? "Connected" : "Not connected";
+        btnConnect.Background = (Brush)FindResource(connected ? "V2GreenBrush" : "V2AccentBrush");
 
         if (connected && _connectedSince == null)
         {
