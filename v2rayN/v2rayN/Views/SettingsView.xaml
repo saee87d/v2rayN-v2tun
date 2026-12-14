@@ -1,0 +1,179 @@
+<UserControl
+    x:Class="v2rayN.Views.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{StaticResource V2BgBrush}"
+    d:DesignHeight="860"
+    d:DesignWidth="460"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource V2BgBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border
+            Grid.Row="0"
+            Height="56"
+            Background="{StaticResource V2TopBarBrush}">
+            <TextBlock
+                Margin="20,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                FontSize="20"
+                FontWeight="Medium"
+                Foreground="{StaticResource V2TextPrimaryBrush}"
+                Text="Settings" />
+        </Border>
+
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <ScrollViewer.Resources>
+                <Style BasedOn="{StaticResource V2ScrollBarStyle}" TargetType="{x:Type ScrollBar}" />
+            </ScrollViewer.Resources>
+            <StackPanel
+                MaxWidth="560"
+                Margin="16,14,16,26">
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="16,12"
+                    Background="{StaticResource V2SurfaceBrush}"
+                    CornerRadius="14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <materialDesign:PackIcon
+                            Grid.Column="0"
+                            Width="21"
+                            Height="21"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource V2AccentBrush}"
+                            Kind="RouterWireless" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="TUN mode" />
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                FontSize="12"
+                                Foreground="{StaticResource V2TextMutedBrush}"
+                                Text="Route all system traffic through the core (requires administrator)"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleButton
+                            x:Name="togEnableTun"
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding StatusBarViewModel.EnableTun, Mode=TwoWay}"
+                            Style="{StaticResource V2SwitchStyle}" />
+                    </Grid>
+                </Border>
+
+                <TextBlock
+                    Margin="4,14,0,8"
+                    FontSize="13"
+                    Foreground="{StaticResource V2TextSecondaryBrush}"
+                    Text="GENERAL" />
+
+                <Button
+                    Click="BtnSubSetting_Click"
+                    Content="Subscriptions"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.BookClockOutline}" />
+                <Button
+                    Click="BtnRouting_Click"
+                    Content="Routing"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.ArrowDecisionOutline}" />
+                <Button
+                    Click="BtnDns_Click"
+                    Content="DNS"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.DnsOutline}" />
+                <Button
+                    Click="BtnOption_Click"
+                    Content="Core &amp; app settings"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.TuneVariant}" />
+                <Button
+                    Click="BtnFullConfig_Click"
+                    Content="Full config template"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.FileCodeOutline}" />
+                <Button
+                    Click="BtnHotkeys_Click"
+                    Content="Global hotkeys"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.KeyboardOutline}" />
+
+                <TextBlock
+                    Margin="4,14,0,8"
+                    FontSize="13"
+                    Foreground="{StaticResource V2TextSecondaryBrush}"
+                    Text="APPEARANCE &amp; DATA" />
+
+                <Button
+                    Click="BtnAppearance_Click"
+                    Content="Appearance"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.PaletteOutline}" />
+                <Button
+                    Click="BtnBackup_Click"
+                    Content="Backup and restore"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.BackupRestore}" />
+                <Button
+                    Click="BtnMessages_Click"
+                    Content="Messages &amp; logs"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.MessageTextOutline}" />
+                <Button
+                    Click="BtnCheckUpdate_Click"
+                    Content="Check update"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.Update}" />
+                <Button
+                    Click="BtnOpenFolder_Click"
+                    Content="Open data folder"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.FolderOpenOutline}" />
+                <Button
+                    Click="BtnClearStatistics_Click"
+                    Content="Clear traffic statistics"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.DeleteSweepOutline}" />
+                <Button
+                    Click="BtnRebootAdmin_Click"
+                    Content="Restart as administrator"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.ShieldCheck}" />
+                <Button
+                    Click="BtnExit_Click"
+                    Content="Exit v2rayN"
+                    Style="{StaticResource V2SettingsRowStyle}"
+                    Tag="{x:Static materialDesign:PackIconKind.Power}" />
+
+                <TextBlock
+                    Margin="0,16,0,0"
+                    HorizontalAlignment="Center"
+                    FontSize="12"
+                    Foreground="{StaticResource V2TextMutedBrush}"
+                    Text="v2rayN 7.25.4 · v2 Tun style UI" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
