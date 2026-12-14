@@ -405,3 +405,6 @@ FodyWeavers.xsd
 
 # local preview build output (v2 Tun UI)
 run/
+
+# Installer build outputs
+installer/*.exe

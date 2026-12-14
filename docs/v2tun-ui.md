@@ -1,58 +1,61 @@
-# v2 Tun style UI (v2rayN 7.25.4, WPF)
+# v2 Tun UI — technical notes
 
-This workspace is an isolated fork of v2rayN 7.25.4 (`feature/v2tun-ui` branch).
-`ServiceLib`, `ServiceLib.UdpTest`, `AmazTool`, `bin/` cores and all original dialogs are untouched.
+This repository is a standalone edition of v2rayN 7.25.4 (branch `feature/v2tun-ui`). It keeps the upstream `ServiceLib`, `ServiceLib.UdpTest`, `AmazTool`, protocol cores and original dialogs, and adds a dark v2 Tun-style WPF interface in front of them.
 
-## What changed (WPF project only)
+## Scope of UI changes
 
-- `v2rayN/v2rayN/Views/MainWindow.xaml(.cs)` — dark shell with page host, bottom navigation
-  (`Connection` / `Settings`), hidden `StatusBarView` host (tray icon + interactions),
-  snackbar and `RootDialog` DialogHost preserved.
-- `v2rayN/v2rayN/Views/ConnectionView.xaml(.cs)` — v2 Tun style connection page:
-  - timer and green connect/pause button (toggles Windows System Proxy through
-    `StatusBarViewModel.SystemProxySetCmd` / `SystemProxyClearCmd`);
-  - `Connected` / `Disconnected` pill (opens Settings);
-  - subscription/group card (click to switch groups) and last update time;
-  - collapsible CONFIGURATIONS list with flag PNGs, protocol/transport label ("VLESS / TCP"),
-    latency, QR/share button and edit button; selecting a row sets the default server;
-  - `+` menu: clipboard import, manual add (protocol submenu), local file import,
-    QR from screen/image, custom config submenu, add subscription;
-  - `⋮` menu: service restart, delete all/duplicates/invalid, export non-custom configs
-    to clipboard (base64 share links), TCP ping all, real delay all, sort by test result,
-    clear test results, update subscriptions.
-- `v2rayN/v2rayN/Views/SettingsView.xaml(.cs)` — dark settings page with TUN switch and rows
-  wired to existing settings/dialogs.
-- `v2rayN/v2rayN/Themes/V2TunTheme.xaml` — palette and control styles.
-- `v2rayN/v2rayN/Converters/V2TunConverters.cs`, `CountryNameMap.cs` — flag, remarks, protocol,
-  latency and timestamp converters.
-- `v2rayN/v2rayN/Resources/Flags/*.png` — public-domain flags from
-  [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), rasterized to 48px PNG.
-- `v2rayN/v2rayN/App.xaml` — MaterialDesign base theme switched to Dark and new theme merged.
-- `v2rayN/v2rayN/v2rayN.csproj` — includes flag PNG resources.
+All custom presentation code lives in the WPF project (`v2rayN/v2rayN`):
+
+- `Views/MainWindow.xaml(.cs)` — dark shell with a page host, bottom navigation (`Connection` / `Settings`), hidden `StatusBarView` host for the tray icon and interactions, snackbar and `RootDialog` DialogHost preserved.
+- `Views/ConnectionView.xaml(.cs)` — v2 Tun-style connection page:
+  - timer and green connect/pause button toggling Windows System Proxy through `StatusBarViewModel.SystemProxySetCmd` / `SystemProxyClearCmd`;
+  - `Connected` / `Disconnected` status pill that opens Settings;
+  - subscription/group card (click to switch groups) and last-update time;
+  - collapsible configuration list with country flags, protocol/transport label, latency, QR/share and edit actions; selecting a row sets the default server;
+  - `+` menu: clipboard import, manual add, local file import, QR from screen/image, custom configs and add subscription;
+  - `⋮` menu: service restart, delete all/duplicates/invalid, export configs as base64 share links, TCP ping all, real delay all, sort by test result, clear results and update subscriptions.
+- `Views/SettingsView.xaml(.cs)` — dark settings page with the TUN switch and rows wired to the existing settings dialogs.
+- `Themes/V2TunTheme.xaml` — palette and control styles.
+- `Converters/V2TunConverters.cs`, `Converters/CountryNameMap.cs` — flag, remarks, protocol, latency and timestamp converters.
+- `Resources/Flags/*.png` — public-domain flags from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), rasterized to 48 px PNGs.
+- `App.xaml` — MaterialDesign base theme switched to Dark and the v2 Tun theme merged.
+- `v2rayN.csproj` — includes the flag PNG resources.
 
 ## Build and run
 
-Requires .NET 10 SDK (`10.0.1xx` or newer). On this machine the SDK is installed locally at
-`C:\Users\ASUS\AppData\Local\Temp\opencode\dotnet10\dotnet.exe` (not system-wide).
+Requires the .NET 10 SDK (`10.0.1xx` or newer).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build-v2tun.ps1
 ```
 
-The build publishes into `run\`. A ready-to-run preview exists in `run\`:
-its `bin\` and `guiConfigs\` were copied from the original folder and its config was adjusted
-to local port `20808` and `SysProxyType = 2` (Unchanged) so it can run next to the original app
-without touching the original proxy settings.
+The script publishes a self-contained Windows x64 build into `run\`. Runtime cores and rule databases are not tracked by Git; pass `-CoresFrom <folder>` to copy the `bin\` folder from an official v2rayN 7.25.4 package or from an installed copy of this app.
+
+Portable copies keep their data in `guiConfigs\`, `binConfigs\`, `guiLogs\` and `guiTemps\` beside `v2rayN.exe`, as long as the folder is writable.
+
+## Installed mode and data location
+
+The installer places the application in Program Files, which is read-only for standard users. It includes an empty marker file named `NotStoreConfigHere.txt` in the installation folder. When that marker exists, `ServiceLib` treats the folder as non-writable and redirects all runtime data to:
+
+```text
+%LOCALAPPDATA%\v2rayN
+```
+
+This marker is checked before any write attempt, so data stays out of Program Files even if the app is started elevated. The uninstaller leaves `%LOCALAPPDATA%\v2rayN` in place.
+
+## Installer
+
+`installer/installer.iss` is an Inno Setup 7 script; `installer/build.ps1` stages the payload and compiles it.
+
+- Default destination: `{autopf}\v2rayN-v2Tun` (Program Files on 64-bit Windows), administrator privileges required.
+- Optional task `desktopicon` (checked by default) creates the desktop shortcut.
+- Start Menu folder, uninstaller and Add/Remove Programs entry are created.
+- Payload is compressed with `lzma2/ultra64` and solid compression.
+- `guiConfigs`, `binConfigs`, `guiLogs`, `guiTemps`, `guiBackups`, `bin\cache.db` and `configTest*.json` are excluded while staging.
+- The installer is unsigned; sign it with your own code-signing certificate before public distribution if desired.
 
 ## Known notes
 
-- The original folder `C:\Users\ASUS\Desktop\v2rayN-windows-64` is never modified.
-- Legacy dialogs (Add/Edit server, Option settings, Routing, DNS, etc.) still use the original
-  MaterialDesign layout; they now render with the dark MaterialDesign theme.
-- Built-in update (`AmazTool` + `UpdateService`) is still the upstream code; updating the GUI
-  would replace this exe with the official one.
-
-## Portable shortcut
-
-`v2rayN (v2 Tun UI).lnk` in the folder root launches `run\v2rayN.exe` relative to the shortcut's own folder (its stored absolute target is a non-existent placeholder, so Windows falls back to the stored relative path `.\run\v2rayN.exe`). Copy the whole folder anywhere; the shortcut still runs the local copy.
-
+- Legacy dialogs (Add/Edit server, Options, Routing, DNS, etc.) still use the upstream MaterialDesign layout; they render with the dark MaterialDesign theme.
+- Built-in update (`AmazTool` + `UpdateService`) is still upstream code; updating from inside the app may replace the executable with the official v2rayN build. Distribute updates through GitHub Releases and ask users to update manually.
+- The installer targets Windows 10/11 x64.

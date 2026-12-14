@@ -1,80 +1,106 @@
-# v2rayN
+<p align="center">
+  <img src="v2rayN/v2rayN.Desktop/v2rayN.png" width="112" alt="v2rayN v2 Tun UI logo">
+</p>
 
-### A GUI client for Windows, Linux and macOS. Support [Xray](https://github.com/XTLS/Xray-core) and [sing-box](https://github.com/SagerNet/sing-box) and [others](https://github.com/2dust/v2rayN/wiki/List-of-supported-cores)
+<h1 align="center">v2rayN · v2 Tun UI</h1>
 
-[![CodeFactor](https://www.codefactor.io/repository/github/2dust/v2rayn/badge)](https://www.codefactor.io/repository/github/2dust/v2rayn)
-[![Release](https://img.shields.io/github/v/release/2dust/v2rayN?logo=github&label=Release)](https://github.com/2dust/v2rayN/releases)
-[![Downloads](https://img.shields.io/github/downloads/2dust/v2rayN/latest/total?logo=github&label=Downloads)](https://github.com/2dust/v2rayN/releases)
-[![Telegram](https://img.shields.io/badge/Telegram-Chat-26A5E4?logo=telegram)](https://t.me/v2rayn)
- 
-[![Windows](https://img.shields.io/badge/Windows-supported-0078D6?logo=windows)](https://github.com/2dust/v2rayN) 
-[![Linux](https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=000)](https://github.com/2dust/v2rayN) 
-[![macOS](https://img.shields.io/badge/macOS-supported-000000?logo=apple)](https://github.com/2dust/v2rayN) 
-[![GPG Signed](https://img.shields.io/badge/GPG-signed-4B32C3?logo=gnuprivacyguard)](https://github.com/2dust/v2rayN)
+<p align="center">
+  <strong>A dark, streamlined v2 Tun-inspired Windows client built on the complete v2rayN 7.25.4 codebase.</strong>
+</p>
 
+<p align="center">
+  <a href="https://github.com/saee87d/v2rayN-v2tun/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/saee87d/v2rayN-v2tun?style=flat-square"></a>
+  <a href="https://github.com/saee87d/v2rayN-v2tun/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/saee87d/v2rayN-v2tun/total?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square"></a>
+  <img alt="Platform: Windows 10/11 x64" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?style=flat-square">
+</p>
 
----
+## Overview
 
-## Download / 下载
+**v2rayN · v2 Tun UI** is a complete Windows desktop client distribution, not a theme-only add-on. This repository contains the full v2rayN 7.25.4 source tree together with the v2 Tun UI edition: a redesigned dark WPF shell, the complete upstream networking engine, reproducible build scripts, an offline installer definition, and release assets.
 
-Download the latest release here:
+The upstream engine (`ServiceLib`, protocol cores, routing, DNS, subscriptions and the existing dialogs) is preserved. The v2 Tun UI edition adds a focused connection workspace and settings page on top of it.
 
-在这里下载最新版本：
+## Download and install
 
-[https://github.com/2dust/v2rayN/releases](https://github.com/2dust/v2rayN/releases)
+Get the latest offline installer from the [Releases](https://github.com/saee87d/v2rayN-v2tun/releases) page.
 
+| | |
+|---|---|
+| **Installer** | `v2rayN-v2Tun-Setup-7.25.4.exe` |
+| **Size** | 103.2 MB |
+| **Platform** | Windows 10 / 11 x64 |
+| **Default install folder** | `C:\Program Files\v2rayN-v2Tun` |
+| **User data** | `%LOCALAPPDATA%\v2rayN` |
+| **License** | GNU GPL v3.0 |
 
-> [!TIP]
-> v2rayN is the desktop version. For the mobile version, please visit the v2rayNG \
-> v2rayN 是电脑版，手机版请访问 v2rayNG
->
-> https://github.com/2dust/v2rayNG
+1. Download the installer from the latest release.
+2. Run it and approve the UAC prompt. The default destination is Program Files; you can change it in the wizard.
+3. Leave **Add Desktop Shortcut** checked if you want a desktop icon (Start Menu shortcuts and the uninstaller are always created).
+4. On the final page you can launch the app immediately.
 
----
+The installer is currently **unsigned**, so Windows SmartScreen may show a warning before running it. The uninstaller removes the program and its shortcuts but keeps your settings in `%LOCALAPPDATA%\v2rayN` unless you remove that folder yourself.
 
-## Documentation / 使用文档
+## Highlights
 
-Read the Wiki for usage guides and configuration details.
+- **v2 Tun shell** — dark WPF layout with a page host and bottom navigation for **Connection** and **Settings**.
+- **Connection workspace** — connect/pause power button wired to Windows System Proxy, connection status pill, subscription/group card, and a collapsible configuration list with country flags, protocol/transport labels, latency, QR/share and edit actions.
+- **Import and maintenance tools** — clipboard import, manual add by protocol, local file import, QR import from screen or image, custom configs, subscription management, restart service, cleanup/sort/export actions, TCP ping and real-delay tests.
+- **Settings workspace** — dark settings page with the TUN switch and shortcuts into the existing upstream settings dialogs.
+- **Full v2rayN engine** — Xray, sing-box and mihomo cores, system proxy/TUN support, routing, DNS, subscriptions and all original dialogs (rendered with the dark Material theme).
+- **Complete delivery** — source code, Git submodule, build scripts, Inno Setup installer project, changelog and released binaries.
 
-请阅读 Wiki 获取使用说明和配置教程。
+## Project layout
 
-[https://github.com/2dust/v2rayN/wiki](https://github.com/2dust/v2rayN/wiki)
+| Path | Purpose |
+|---|---|
+| `v2rayN/v2rayN/` | Windows WPF client; contains the v2 Tun views, theme, converters and flag resources |
+| `v2rayN/ServiceLib/` | Upstream service/config/core management library |
+| `v2rayN/v2rayN.Desktop/` | Upstream Avalonia desktop project |
+| `v2rayN/GlobalHotKeys/` | Git submodule for global hotkey support |
+| `build-v2tun.ps1` | Publishes the self-contained Windows x64 build into `run\` |
+| `installer/` | Inno Setup script and build script for the offline installer |
+| `docs/v2tun-ui.md` | Technical notes for the v2 Tun UI changes |
+| `CHANGELOG.md` | Release history |
 
----
+## Build from source
 
-## Supported Platforms / 支持平台
+**Requirements:** Windows 10/11 x64, [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), Git, and PowerShell.
 
-| Platform / 平台 | x64 | x86 | arm64 | riscv64 | loong64 |
-| --- | --- | --- | --- | --- | --- |
-| Windows | ✅ | ✅ | ✅ | - | - |
-| Linux | ✅ | - | ✅ | ✅ | ✅ |
-| macOS | ✅ | - | ✅ | - | - |
-
-Minimum OS requirements: [Release files introduction](https://github.com/2dust/v2rayN/wiki/Release-files-introduction) / 最低系统要求：[发布文件介绍](https://github.com/2dust/v2rayN/wiki/Release-files-introduction)
-
----
-
-## GPG Verification / GPG 签名校验
-
-Release files are signed with GPG to verify authenticity and integrity, helping prevent mirror, ISP, or CDN hijacking.
-
-发布文件已使用 GPG 签名，可用于校验文件真实性与完整性，预防镜像站、运营商或 CDN 劫持。
-
-### Fingerprint / 公钥指纹
-
-```text
-7694 5E9F 3E9A 168F 8070 F195 805D 661C
-134D FAF6 8903 C199 463C 31E5 AE90 3AE0
+```powershell
+git clone --recursive https://github.com/saee87d/v2rayN-v2tun.git
+cd v2rayN-v2tun
+dotnet --version
+powershell -ExecutionPolicy Bypass -File .\build-v2tun.ps1
 ```
 
----
+The script publishes a self-contained build into `run\` (ignored by Git). Runtime cores and databases (`bin\`: Xray, sing-box, mihomo, geo data and `srss` rules) are not stored in the source repository. You can copy them from an official v2rayN 7.25.4 package or from the installed app:
 
-## Community / 社区
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build-v2tun.ps1 -CoresFrom 'C:\Program Files\v2rayN-v2Tun'
+```
 
-Telegram Group / Telegram 群组：
+Run `run\v2rayN.exe` afterwards. A portable copy stores its data next to the executable.
 
-[https://t.me/v2rayN](https://t.me/v2rayN)
+## Build the installer
 
-Telegram Channel / Telegram 频道：
+**Requirements:** [Inno Setup 7](https://jrsoftware.org/isinfo.php) and a populated `run\` directory from the build step above.
 
-[https://t.me/github_2dust](https://t.me/github_2dust)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\installer\build.ps1
+```
+
+The script stages `run\` in a temporary folder, excludes personal settings, logs and runtime caches, adds `NotStoreConfigHere.txt` (so the installed app stores data in `%LOCALAPPDATA%\v2rayN`), and compiles `installer\v2rayN-v2Tun-Setup-7.25.4.exe`. Pass `-ISCC <path>` if `ISCC.exe` is not in a standard install location.
+
+## Important notes
+
+- **Auto-update:** the built-in updater is still upstream code. Updating from inside the app may replace this edition with the official v2rayN executable. Update manually from this repository's Releases page instead.
+- **Legacy dialogs:** Add/Edit server, Options, Routing, DNS and other original dialogs keep the upstream MaterialDesign layout and now inherit the dark theme.
+- **Windows only:** the installer and build script target Windows x64. The upstream Avalonia and cross-platform packaging scripts are kept in the tree for reference.
+- **No personal data in releases:** the installer ships clean and does not contain any server profiles, subscriptions, logs or databases.
+
+## Credits and license
+
+This project is based on [v2rayN](https://github.com/2dust/v2rayN) 7.25.4 by 2dust and contributors; upstream commit history is preserved. The v2 Tun UI edition, installer and release packaging are maintained by [SAEED.S.M](https://github.com/saee87d). Country flag images come from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) (public domain).
+
+Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). As a derivative of v2rayN, this project remains under the same license and keeps all upstream copyright and attribution notices.
