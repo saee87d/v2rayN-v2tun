@@ -5,7 +5,7 @@
 <h1 align="center">v2rayN · v2 Tun UI</h1>
 
 <p align="center">
-  <strong>A dark, streamlined v2 Tun-inspired Windows client built on the complete v2rayN 7.25.4 codebase.</strong>
+  <strong>A dark, streamlined v2 Tun-inspired Windows VPN &amp; proxy client built on the complete v2rayN 7.25.4 codebase.</strong>
 </p>
 
 <p align="center">
@@ -20,6 +20,8 @@
 **v2rayN · v2 Tun UI** is a complete Windows desktop client distribution, not a theme-only add-on. This repository contains the full v2rayN 7.25.4 source tree together with the v2 Tun UI edition: a redesigned dark WPF shell, the complete upstream networking engine, reproducible build scripts, an offline installer definition, and release assets.
 
 The upstream engine (`ServiceLib`, protocol cores, routing, DNS, subscriptions and the existing dialogs) is preserved. The v2 Tun UI edition adds a focused connection workspace and settings page on top of it.
+
+It is a free, open-source (GPL-3.0) **Windows VPN and proxy client** for **Xray**, **sing-box** and **mihomo**, supporting VLESS, VMess, Shadowsocks, Trojan, Hysteria2, TUIC, WireGuard, SOCKS, HTTP, AnyTLS and Naive profiles, subscription groups, routing, DNS, System Proxy and TUN mode.
 
 ## Screenshots
 
@@ -64,6 +66,13 @@ The installer is currently **unsigned**, so Windows SmartScreen may show a warni
 - **Settings workspace** — dark settings page with the TUN switch and shortcuts into the existing upstream settings dialogs.
 - **Full v2rayN engine** — Xray, sing-box and mihomo cores, system proxy/TUN support, routing, DNS, subscriptions and all original dialogs (rendered with the dark Material theme).
 - **Complete delivery** — source code, Git submodule, build scripts, Inno Setup installer project, changelog and released binaries.
+
+## Supported cores and protocols
+
+- **Core engines:** Xray-core, sing-box, mihomo (Clash Meta)
+- **Proxy protocols:** VLESS, VMess, Shadowsocks, Trojan, Hysteria2, TUIC, WireGuard, SOCKS, HTTP, AnyTLS, Naive, custom/outbound configs, policy groups and proxy chains
+- **Client features:** subscription groups, routing rules, DNS settings, System Proxy, TUN mode, latency and speed tests, QR code share/import, clipboard import, portable mode
+- **Platforms:** Windows 10 / 11 x64
 
 ## Project layout
 
