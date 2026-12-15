@@ -8,8 +8,9 @@ All custom presentation code lives in the WPF project (`v2rayN/v2rayN`):
 
 - `Views/MainWindow.xaml(.cs)` — dark shell with a page host, bottom navigation (`Connection` / `Settings`), hidden `StatusBarView` host for the tray icon and interactions, snackbar and `RootDialog` DialogHost preserved.
 - `Views/ConnectionView.xaml(.cs)` — v2 Tun-style connection page:
-  - timer and green connect/pause button toggling Windows System Proxy through `StatusBarViewModel.SystemProxySetCmd` / `SystemProxyClearCmd`;
-  - `Connected` / `Disconnected` status pill that opens Settings;
+  - timer and connect/pause button (blue power icon when idle, green pause icon when connected) toggling Windows System Proxy through `StatusBarViewModel.SystemProxySetCmd` / `SystemProxyClearCmd`;
+  - `Connected` / `Not connected` status pill that opens Settings;
+  - smooth mouse-wheel scrolling (`Common/SmoothScroll.cs`) that also works while the pointer is over configuration rows;
   - subscription/group card (click to switch groups) and last-update time;
   - collapsible configuration list with country flags, protocol/transport label, latency, QR/share and edit actions; selecting a row sets the default server;
   - `+` menu: clipboard import, manual add, local file import, QR from screen/image, custom configs and add subscription;

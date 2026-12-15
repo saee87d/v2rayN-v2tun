@@ -21,6 +21,21 @@
 
 The upstream engine (`ServiceLib`, protocol cores, routing, DNS, subscriptions and the existing dialogs) is preserved. The v2 Tun UI edition adds a focused connection workspace and settings page on top of it.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/v2tun-connection.png" width="260" alt="Connection page - not connected" />
+  &nbsp;
+  <img src="docs/images/v2tun-connected.png" width="260" alt="Connection page - connected" />
+</p>
+<p align="center">
+  <img src="docs/images/v2tun-settings.png" width="260" alt="Settings page" />
+  &nbsp;
+  <img src="docs/images/v2tun-add-menu.png" width="260" alt="Add and import menu" />
+</p>
+
+<p align="center"><sub>Connection page (not connected / connected), Settings page and the <code>+</code> import menu.</sub></p>
+
 ## Download and install
 
 Get the latest offline installer from the [Releases](https://github.com/saee87d/v2rayN-v2tun/releases) page.
