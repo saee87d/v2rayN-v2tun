@@ -23,6 +23,23 @@
             Height="56"
             Background="{StaticResource V2TopBarBrush}">
             <Grid Margin="10,0">
+                <!--  Watermark  -->
+                <StackPanel
+                    Margin="6,0,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Opacity="0.82">
+                    <TextBlock
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource V2TextSecondaryBrush}"
+                        Text="Build by saeed.samad.motlagh" />
+                    <TextBlock
+                        Margin="0,1,0,0"
+                        FontSize="11"
+                        Foreground="{StaticResource V2TextMutedBrush}"
+                        Text="@saee87d" />
+                </StackPanel>
                 <StackPanel
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
@@ -385,6 +402,25 @@
                         </StackPanel>
                     </StackPanel>
                 </Border>
+
+                <!--  Watermark footer  -->
+                <StackPanel
+                    Margin="0,20,0,0"
+                    HorizontalAlignment="Center"
+                    Opacity="0.72">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource V2TextSecondaryBrush}"
+                        Text="Build by saeed.samad.motlagh" />
+                    <TextBlock
+                        Margin="0,1,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="11"
+                        Foreground="{StaticResource V2TextMutedBrush}"
+                        Text="@saee87d" />
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
 

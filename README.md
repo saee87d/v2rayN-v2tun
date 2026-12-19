@@ -51,7 +51,7 @@ Get the latest installers from the [Releases](https://github.com/saee87d/v2rayN-
 | | |
 |---|---|
 | **Installer** | `v2rayN-v2Tun-Setup-7.25.4.exe` |
-| **Size** | 103.2 MB |
+| **Size** | 103.1 MB |
 | **Platform** | Windows 10 / 11 x64 |
 | **Default install folder** | `C:\Program Files\v2rayN-v2Tun` |
 | **User data** | `%LOCALAPPDATA%\v2rayN` |
@@ -100,7 +100,8 @@ On Linux, **System Proxy** is applied through the desktop's `gsettings`/KDE conf
 - **v2 Tun shell** — dark layout with a page host and bottom navigation for **Connection** and **Settings** (WPF on Windows, Avalonia on Linux).
 - **Connection workspace** — connect/pause power button wired to System Proxy, connection status pill, subscription/group card, and a collapsible configuration list with country flags, protocol/transport labels, latency, QR/share and edit actions.
 - **Import and maintenance tools** — clipboard import, manual add by protocol, local file import, QR import from screen or image, custom configs, subscription management, restart service, cleanup/sort/export actions, TCP ping and real-delay tests.
-- **Settings workspace** — dark settings page with the TUN switch and shortcuts into the existing upstream settings dialogs.
+- **Settings workspace** — dark settings page with the TUN switch and shortcuts into the existing upstream settings dialogs, plus a **Connection with Developer** button opening [github.com/saee87d](https://github.com/saee87d).
+- **Watermark** — both editions show the subtle credit **Build by saeed.samad.motlagh** with **@saee87d** beneath it on the Connection and Settings pages.
 - **Full v2rayN engine** — Xray, sing-box and mihomo cores, system proxy/TUN support, routing, DNS, subscriptions and all original dialogs.
 - **Complete delivery** — source code, Git submodule, build scripts, Windows Inno Setup installer, Debian package builder, changelog and released binaries.
 

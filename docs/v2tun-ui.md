@@ -69,6 +69,13 @@ The same v2 Tun UI is ported to the cross-platform Avalonia project (`v2rayN/v2r
 - `BackupAndRestoreView.axaml`, `CheckUpdateView.axaml`, `MsgView.axaml`, `SudoPasswordInputView.axaml` — compact dark variants that fit the 460 px v2 Tun window.
 - Packaging: `build-v2tun-linux.sh` (portable build) and `package-debian-v2tun.sh` (`.deb` with cores and geo data). Installed copies use `NotStoreConfigHere.txt` so user data lives in `~/.local/share/v2rayN`.
 
+## Watermark and developer link
+
+Both editions (WPF `v2rayN/v2rayN` and Avalonia `v2rayN/v2rayN.Desktop`) carry the same credit:
+
+- **Watermark:** `Build by saeed.samad.motlagh` with `@saee87d` directly beneath it, shown in the Connection and Settings top bars and in the page footers.
+- **Connection with Developer:** a row in a `DEVELOPER` section at the bottom of the Settings page showing `github.com/saee87d`; clicking it opens `https://github.com/saee87d` through `ProcUtils.ProcessStart`.
+
 ## Known notes
 
 - Legacy dialogs (Add/Edit server, Options, Routing, DNS, etc.) still use the upstream MaterialDesign layout; they render with the dark MaterialDesign theme.

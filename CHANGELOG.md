@@ -14,6 +14,11 @@ Linux (Debian/Ubuntu/Kali) edition added on 2026-12-19.
 - New build and packaging scripts: `build-v2tun-linux.sh` and `package-debian-v2tun.sh`; Persian documentation in `README-Linux.md`.
 - Installed-mode data redirection to `~/.local/share/v2rayN` via `NotStoreConfigHere.txt`, with fallback when `~/.local/share` does not exist yet.
 
+### Changed (2026-12-19)
+
+- Added the watermark **Build by saeed.samad.motlagh** with **@saee87d** beneath it (top bar and footer) to both the Windows (WPF) and Linux (Avalonia) clients.
+- Added a **Connection with Developer** button at the bottom of the Settings page in both editions; it opens `https://github.com/saee87d`.
+- Rebuilt the Windows installer (`v2rayN-v2Tun-Setup-7.25.4.exe`) and the Debian package (`v2rayn-v2tun_7.25.4+v2tun1_amd64.deb`) with these changes and refreshed the GitHub Release assets.
 
 First public GitHub release of the v2 Tun UI edition, built on v2rayN 7.25.4.
 

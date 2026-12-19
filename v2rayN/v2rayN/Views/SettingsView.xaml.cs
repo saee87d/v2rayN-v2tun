@@ -143,6 +143,11 @@ public partial class SettingsView : UserControl
         }
     }
 
+    private void BtnDeveloper_Click(object sender, RoutedEventArgs e)
+    {
+        ProcUtils.ProcessStart("https://github.com/saee87d");
+    }
+
     private async void BtnExit_Click(object sender, RoutedEventArgs e)
     {
         await AppManager.Instance.AppExitAsync(true);

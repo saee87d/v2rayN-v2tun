@@ -11,6 +11,8 @@
 - منوی `⋮`: ری‌استارت سرویس، حذف همه/تکراری‌ها/نامعتبرـها، خروجی Base64 از کانفیگ‌ها، TCP ping و Real delay برای همه، مرتب‌سازی بر اساس تست، پاک‌کردن نتایج تست، آپدیت اشتراک‌ها
 - منوی گروه‌های اشتراک: جابه‌جایی بین گروه‌ها و مدیریت اشتراک‌ها
 - صفحه تنظیمات: سوییچ **TUN mode** (در لینوکس رمز sudo را در دیالوگ می‌پرسد)، Subscriptions، Routing، DNS، Core & app settings، Full config template، Global hotkeys، Appearance، Backup and restore، Messages & logs، Check update، Open data folder، Clear traffic statistics، Exit
+- بخش **DEVELOPER** در پایین صفحه تنظیمات: دکمه **Connection with Developer** که حساب گیت‌هاب توسعه‌دهنده (`github.com/saee87d`) را باز می‌کند
+- واتر مارک **Build by saeed.samad.motlagh** با آیدی **@saee87d** در زیر آن (در نوار بالا و پایین صفحه‌های Connection و Settings)
 - هسته‌ها: **Xray**، **sing-box** و **mihomo** به‌همراه دیتابیس‌های Geo و rule-set های `srss`
 - پروتکل‌ها: VLESS، VMess، Shadowsocks، Trojan، Hysteria2، TUIC، WireGuard، SOCKS، HTTP، AnyTLS، Naive، Outbound/PolicyGroup/ProxyChain سفارشی
 - System Proxy روی لینوکس: اسکریپت داخلی برای GNOME/XFCE/Cinnamon/MATE/UKUI/DDE و KDE
