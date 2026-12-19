@@ -7,19 +7,109 @@ public partial class QRCodeAvaloniaUtils
 {
     public static byte[]? CaptureScreen()
     {
-        if (!Utils.IsWindows())
-        {
-            return null;
-        }
-
         try
         {
-            return CaptureScreenWindows();
+            if (Utils.IsWindows())
+            {
+                return CaptureScreenWindows();
+            }
+            if (Utils.IsLinux() || Utils.IsMacOS())
+            {
+                return CaptureScreenUnix();
+            }
+            return null;
         }
         catch (Exception ex)
         {
             Logging.SaveLog("CaptureScreen", ex);
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Captures the primary screen on Linux/macOS by trying the common desktop screenshot tools.
+    /// </summary>
+    private static byte[]? CaptureScreenUnix()
+    {
+        var tempFile = Path.Combine(Path.GetTempPath(), $"v2rayn_qr_screen_{Guid.NewGuid():N}.png");
+        try
+        {
+            var commands = Utils.IsMacOS()
+                ? new[]
+                {
+                    new[] { "screencapture", "-x", tempFile }
+                }
+                : new[]
+                {
+                    new[] { "xfce4-screenshooter", "-f", "-s", tempFile },
+                    new[] { "gnome-screenshot", "-f", tempFile },
+                    new[] { "spectacle", "-b", "-n", "-f", "-o", tempFile },
+                    new[] { "scrot", "-o", tempFile },
+                    new[] { "maim", tempFile },
+                    new[] { "grim", tempFile },
+                    new[] { "import", "-window", "root", tempFile },
+                };
+
+            foreach (var args in commands)
+            {
+                try
+                {
+                    if (File.Exists(tempFile))
+                    {
+                        File.Delete(tempFile);
+                    }
+
+                    var startInfo = new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = args[0],
+                        RedirectStandardError = true,
+                        RedirectStandardOutput = true,
+                        UseShellExecute = false,
+                    };
+                    foreach (var arg in args.Skip(1))
+                    {
+                        startInfo.ArgumentList.Add(arg);
+                    }
+
+                    using var process = System.Diagnostics.Process.Start(startInfo);
+                    if (process == null)
+                    {
+                        continue;
+                    }
+                    if (!process.WaitForExit(8000))
+                    {
+                        try { process.Kill(true); } catch { }
+                        continue;
+                    }
+                    if (process.ExitCode == 0 && File.Exists(tempFile))
+                    {
+                        var bytes = File.ReadAllBytes(tempFile);
+                        if (bytes.Length > 0)
+                        {
+                            return bytes;
+                        }
+                    }
+                }
+                catch
+                {
+                    // Tool not installed or failed; try the next one.
+                }
+            }
+            return null;
+        }
+        finally
+        {
+            try
+            {
+                if (File.Exists(tempFile))
+                {
+                    File.Delete(tempFile);
+                }
+            }
+            catch
+            {
+                // Ignore
+            }
         }
     }
 

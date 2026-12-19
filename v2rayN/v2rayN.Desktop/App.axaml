@@ -8,11 +8,12 @@
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     Name="v2rayN"
     x:DataType="vms:StatusBarViewModel"
-    RequestedThemeVariant="Default">
+    RequestedThemeVariant="Dark">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Assets/GlobalResources.axaml" />
+                <ResourceInclude Source="Themes/V2TunTheme.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
@@ -24,11 +25,11 @@
         <dialogHost:DialogHostStyles />
 
         <Style Selector="dialogHost|DialogHost">
-            <Setter Property="OverlayBackground" Value="{DynamicResource SemiColorOverlayBackground}" />
-            <Setter Property="Background" Value="{DynamicResource SemiColorFill0}" />
+            <Setter Property="OverlayBackground" Value="#99000000" />
+            <Setter Property="Background" Value="{DynamicResource V2SurfaceBrush}" />
 
             <Setter Property="dialogHost:DialogHostStyle.BoxShadow" Value="{DynamicResource SemiShadowElevated}" />
-            <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="6" />
+            <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="14" />
         </Style>
     </Application.Styles>
 

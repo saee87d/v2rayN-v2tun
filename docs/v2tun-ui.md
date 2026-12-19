@@ -55,8 +55,22 @@ This marker is checked before any write attempt, so data stays out of Program Fi
 - `guiConfigs`, `binConfigs`, `guiLogs`, `guiTemps`, `guiBackups`, `bin\cache.db` and `configTest*.json` are excluded while staging.
 - The installer is unsigned; sign it with your own code-signing certificate before public distribution if desired.
 
+## Linux (Debian/Ubuntu/Kali) edition
+
+The same v2 Tun UI is ported to the cross-platform Avalonia project (`v2rayN/v2rayN.Desktop`):
+
+- `Views/MainWindow.axaml(.cs)` — dark shell, bottom navigation (`Connection` / `Settings`), hidden `StatusBarView` host for tray/status interactions, DialogHost and snackbar.
+- `Views/ConnectionView.axaml(.cs)`, `Views/SettingsView.axaml(.cs)` — the v2 Tun pages, wired to the same `ServiceLib` view-models and commands.
+- `Views/V2AppearanceDialog.axaml(.cs)` — dark appearance dialog using `ThemeSettingViewModel`.
+- `Themes/V2TunTheme.axaml` — palette, converters and `ControlTheme` styles for buttons, list items, switch and navigation.
+- `Converters/V2TunConverters.cs`, `Converters/CountryNameMap.cs`, `Assets/Flags/*.png` — flag, remarks, protocol, latency and timestamp converters.
+- `Common/V2Icons.cs` — Material Design Icons path data (Apache-2.0); `Common/SmoothScroll.cs` — smooth wheel scrolling.
+- `Common/QRCodeAvaloniaUtils.cs` — Linux screen capture for QR scanning using common desktop tools (`xfce4-screenshooter`, `gnome-screenshot`, `spectacle`, `scrot`, `maim`, `grim`, `import`).
+- `BackupAndRestoreView.axaml`, `CheckUpdateView.axaml`, `MsgView.axaml`, `SudoPasswordInputView.axaml` — compact dark variants that fit the 460 px v2 Tun window.
+- Packaging: `build-v2tun-linux.sh` (portable build) and `package-debian-v2tun.sh` (`.deb` with cores and geo data). Installed copies use `NotStoreConfigHere.txt` so user data lives in `~/.local/share/v2rayN`.
+
 ## Known notes
 
 - Legacy dialogs (Add/Edit server, Options, Routing, DNS, etc.) still use the upstream MaterialDesign layout; they render with the dark MaterialDesign theme.
 - Built-in update (`AmazTool` + `UpdateService`) is still upstream code; updating from inside the app may replace the executable with the official v2rayN build. Distribute updates through GitHub Releases and ask users to update manually.
-- The installer targets Windows 10/11 x64.
+- The Windows installer targets Windows 10/11 x64; the Linux Debian package (`package-debian-v2tun.sh`) targets Debian/Ubuntu/Kali x64 (amd64).

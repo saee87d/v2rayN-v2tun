@@ -1,0 +1,379 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="clr-namespace:v2rayN.Desktop.Converters">
+
+    <!--  v2 Tun palette  -->
+    <SolidColorBrush x:Key="V2BgBrush" Color="#FF09090A" />
+    <SolidColorBrush x:Key="V2TopBarBrush" Color="#FF1C1C1E" />
+    <SolidColorBrush x:Key="V2SurfaceBrush" Color="#FF1C1C1E" />
+    <SolidColorBrush x:Key="V2SurfaceDarkBrush" Color="#FF151517" />
+    <SolidColorBrush x:Key="V2SurfaceHoverBrush" Color="#FF26262A" />
+    <SolidColorBrush x:Key="V2MenuBgBrush" Color="#FF1F1F22" />
+    <SolidColorBrush x:Key="V2DividerBrush" Color="#FF2A2A2E" />
+    <SolidColorBrush x:Key="V2AccentBrush" Color="#FF2F7DF6" />
+    <SolidColorBrush x:Key="V2GreenBrush" Color="#FF3DDC63" />
+    <SolidColorBrush x:Key="V2TextPrimaryBrush" Color="#FFF5F5F7" />
+    <SolidColorBrush x:Key="V2TextSecondaryBrush" Color="#FFA1A1AA" />
+    <SolidColorBrush x:Key="V2TextMutedBrush" Color="#FF6E6E76" />
+    <SolidColorBrush x:Key="V2RowSubtitleBrush" Color="#FFE4E4E9" />
+    <SolidColorBrush x:Key="V2ConnectIconBrush" Color="#FF0B2313" />
+    <SolidColorBrush x:Key="V2SubIconBrush" Color="#FF2F5BEA" />
+    <SolidColorBrush x:Key="V2PillBrush" Color="#FF17171A" />
+
+    <!--  Converters  -->
+    <conv:FlagImageConverter x:Key="V2FlagConverter" />
+    <conv:RemarksTextConverter x:Key="V2RemarksConverter" />
+    <conv:ProtocolSummaryConverter x:Key="V2ProtocolConverter" />
+    <conv:DelayTextConverter x:Key="V2DelayTextConverter" />
+    <conv:DelayBrushConverter x:Key="V2DelayBrushConverter" />
+    <conv:TimestampToDateConverter x:Key="V2TimestampConverter" />
+    <conv:IconGeometryConverter x:Key="V2IconConverter" />
+    <conv:NonEmptyConverter x:Key="V2NonEmptyConverter" />
+    <conv:InverseBoolConverter x:Key="V2InverseBoolConverter" />
+    <conv:ZeroToTrueConverter x:Key="V2ZeroToTrueConverter" />
+
+    <!--  Top bar icon button  -->
+    <ControlTheme x:Key="V2IconButtonTheme" TargetType="Button">
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource V2AccentBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="22">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#1AFFFFFF" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Bd">
+            <Setter Property="Background" Value="#2AFFFFFF" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.35" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Popup menu row  -->
+    <ControlTheme x:Key="V2MenuRowTheme" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource V2TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Padding="12,0"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="8">
+                    <ContentPresenter
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#14FFFFFF" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Bd">
+            <Setter Property="Background" Value="#22FFFFFF" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.4" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Profile list item  -->
+    <ControlTheme x:Key="V2ProfileItemTheme" TargetType="ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Padding="16,10"
+                    Background="Transparent">
+                    <ContentPresenter
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#0DFFFFFF" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#Bd">
+            <Setter Property="Background" Value="{StaticResource V2AccentBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Subscription card / generic card button  -->
+    <ControlTheme x:Key="V2CardButtonTheme" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource V2SurfaceBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Padding="14,12"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="16">
+                    <ContentPresenter
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="{StaticResource V2SurfaceHoverBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Connected pill  -->
+    <ControlTheme x:Key="V2PillButtonTheme" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource V2PillBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Padding="24,10"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="24">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#FF232327" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Big round connect button  -->
+    <ControlTheme x:Key="V2ConnectButtonTheme" TargetType="Button">
+        <Setter Property="Width" Value="84" />
+        <Setter Property="Height" Value="84" />
+        <Setter Property="Background" Value="{StaticResource V2AccentBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="42">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Opacity" Value="0.9" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Bd">
+            <Setter Property="Opacity" Value="0.78" />
+        </Style>
+    </ControlTheme>
+
+    <!--  CONFIGURATIONS header row  -->
+    <ControlTheme x:Key="V2SectionHeaderTheme" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Padding="18,16"
+                    Background="Transparent">
+                    <ContentPresenter
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#0AFFFFFF" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Small round icon button used inside a profile row  -->
+    <ControlTheme x:Key="V2RowIconButtonTheme" TargetType="Button">
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="19">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#26FFFFFF" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Bd">
+            <Setter Property="Background" Value="#40FFFFFF" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Settings row  -->
+    <ControlTheme x:Key="V2SettingsRowTheme" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource V2TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Height" Value="54" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{StaticResource V2SurfaceBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Padding="16,0"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="14">
+                    <ContentPresenter
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="{StaticResource V2SurfaceHoverBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Toggle switch  -->
+    <ControlTheme x:Key="V2SwitchTheme" TargetType="ToggleButton">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Background" Value="#FF2C2C30" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Track"
+                    Padding="2"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="13">
+                    <Ellipse
+                        Name="Thumb"
+                        Width="22"
+                        Height="22"
+                        HorizontalAlignment="Left"
+                        Fill="#FFF5F5F7" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:checked /template/ Border#Track">
+            <Setter Property="Background" Value="{StaticResource V2AccentBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ Ellipse#Thumb">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Bottom navigation button  -->
+    <ControlTheme x:Key="V2NavButtonTheme" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource V2TextMutedBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Bd"
+                    Background="Transparent">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Bd">
+            <Setter Property="Background" Value="#0DFFFFFF" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

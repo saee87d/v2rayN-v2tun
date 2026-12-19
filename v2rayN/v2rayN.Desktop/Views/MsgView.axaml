@@ -69,7 +69,12 @@
 
         <avaloniaEdit:TextEditor
             Name="txtMsg"
+            MinHeight="430"
             Margin="{StaticResource Margin8}"
+            Background="#FF151517"
+            BorderBrush="{StaticResource V2DividerBrush}"
+            BorderThickness="1"
+            Foreground="{StaticResource V2TextPrimaryBrush}"
             IsReadOnly="True"
             VerticalScrollBarVisibility="Auto"
             WordWrap="True">

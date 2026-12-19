@@ -1153,7 +1153,20 @@ public class Utils
     {
         if (Environment.GetEnvironmentVariable(Global.LocalAppData) == "1")
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "v2rayN");
+            // On Unix, GetFolderPath returns an empty string when ~/.local/share does not exist yet.
+            var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (localAppData.IsNullOrEmpty())
+            {
+                var home = Environment.GetEnvironmentVariable("HOME");
+                if (home.IsNullOrEmpty())
+                {
+                    home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+                }
+                localAppData = IsWindows()
+                    ? Path.Combine(home, "AppData", "Local")
+                    : Path.Combine(home, ".local", "share");
+            }
+            return Path.Combine(localAppData, "v2rayN");
         }
 
         return GetBaseDirectory();

@@ -1,0 +1,784 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ConnectionView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:v2rayN.Desktop.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:MainWindowViewModel"
+    Background="{StaticResource V2BgBrush}"
+    d:DesignHeight="860"
+    d:DesignWidth="460"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource V2BgBrush}" RowDefinitions="Auto,*">
+        <!--  Top bar  -->
+        <Border Grid.Row="0" Height="56" Background="{StaticResource V2TopBarBrush}">
+            <Grid Margin="10,0">
+                <StackPanel
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        x:Name="btnPlus"
+                        Theme="{StaticResource V2IconButtonTheme}"
+                        Click="BtnPlus_Click"
+                        ToolTip.Tip="Add or import configuration">
+                        <PathIcon
+                            Width="27"
+                            Height="27"
+                            Data="{x:Static common:V2Icons.Plus}" />
+                    </Button>
+                    <Button
+                        x:Name="btnMore"
+                        Theme="{StaticResource V2IconButtonTheme}"
+                        Click="BtnMore_Click"
+                        ToolTip.Tip="More actions">
+                        <PathIcon
+                            Width="27"
+                            Height="27"
+                            Data="{x:Static common:V2Icons.DotsVertical}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer
+            x:Name="mainScroll"
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                MaxWidth="560"
+                Margin="16,10,16,26">
+                <TextBlock
+                    Margin="0,4,0,0"
+                    HorizontalAlignment="Center"
+                    FontSize="17"
+                    Foreground="{StaticResource V2TextPrimaryBrush}"
+                    Text="Connection time" />
+                <TextBlock
+                    x:Name="txtConnectionTime"
+                    HorizontalAlignment="Center"
+                    FontSize="38"
+                    Foreground="{StaticResource V2TextPrimaryBrush}"
+                    Text="00:00:00" />
+
+                <Border
+                    Width="112"
+                    Height="112"
+                    Margin="0,18,0,0"
+                    HorizontalAlignment="Center"
+                    Background="{StaticResource V2SurfaceBrush}"
+                    CornerRadius="27">
+                    <Button
+                        x:Name="btnConnect"
+                        Width="84"
+                        Height="84"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Theme="{StaticResource V2ConnectButtonTheme}"
+                        Click="BtnConnect_Click"
+                        ToolTip.Tip="Connect / Disconnect">
+                        <Grid>
+                            <Path
+                                x:Name="iconPause"
+                                Width="24"
+                                Height="28"
+                                Data="M0,0 H8 V28 H0 Z M16,0 H24 V28 H16 Z"
+                                Fill="{StaticResource V2ConnectIconBrush}"
+                                IsVisible="False"
+                                Stretch="Fill" />
+                            <!--  Power / stop icon shown while disconnected  -->
+                            <Viewbox
+                                x:Name="iconPower"
+                                Width="34"
+                                Height="34"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                                <Canvas Width="32" Height="32">
+                                    <Path
+                                        Data="M16,4.2 L16,15.2"
+                                        Stroke="#FF07111F"
+                                        StrokeLineCap="Round"
+                                        StrokeThickness="3.2" />
+                                    <Path
+                                        Data="M8.7,8.4 A11.5,11.5 0 1 0 23.3,8.4"
+                                        Stroke="#FF07111F"
+                                        StrokeLineCap="Round"
+                                        StrokeThickness="3.2" />
+                                </Canvas>
+                            </Viewbox>
+                        </Grid>
+                    </Button>
+                </Border>
+
+                <Button
+                    x:Name="btnConnectionPill"
+                    Margin="0,16,0,0"
+                    HorizontalAlignment="Center"
+                    Theme="{StaticResource V2PillButtonTheme}"
+                    Click="BtnConnectionPill_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            x:Name="txtConnectionState"
+                            VerticalAlignment="Center"
+                            FontSize="19"
+                            Foreground="{StaticResource V2TextPrimaryBrush}"
+                            Text="Not connected" />
+                        <PathIcon
+                            x:Name="iconPillChevron"
+                            Width="9"
+                            Height="14"
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Data="{x:Static common:V2Icons.ChevronRight}"
+                            Foreground="{StaticResource V2AccentBrush}"
+                            IsVisible="False" />
+                    </StackPanel>
+                </Button>
+
+                <!--  Active subscription / group card  -->
+                <Button
+                    x:Name="btnSubCard"
+                    Margin="0,20,0,0"
+                    Theme="{StaticResource V2CardButtonTheme}"
+                    Click="BtnSubCard_Click">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Border
+                            Width="44"
+                            Height="44"
+                            Background="{StaticResource V2SubIconBrush}"
+                            CornerRadius="12">
+                            <PathIcon
+                                Width="24"
+                                Height="24"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.LinkVariant}"
+                                Foreground="White" />
+                        </Border>
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="12,0,8,0"
+                            VerticalAlignment="Center"
+                            FontSize="19"
+                            Foreground="{StaticResource V2TextPrimaryBrush}"
+                            Text="{Binding ProfilesViewModel.SelectedSub.Remarks}"
+                            TextTrimming="CharacterEllipsis" />
+                        <PathIcon
+                            Grid.Column="2"
+                            Width="22"
+                            Height="22"
+                            VerticalAlignment="Center"
+                            Data="{x:Static common:V2Icons.ChevronDown}"
+                            Foreground="{StaticResource V2TextSecondaryBrush}" />
+                    </Grid>
+                </Button>
+
+                <StackPanel
+                    Margin="10,10,0,0"
+                    Orientation="Horizontal"
+                    IsVisible="{Binding ProfilesViewModel.SelectedSub.UpdateTime, Converter={StaticResource V2NonEmptyConverter}}">
+                    <PathIcon
+                        Width="18"
+                        Height="18"
+                        VerticalAlignment="Center"
+                        Data="{x:Static common:V2Icons.ClockOutline}"
+                        Foreground="{StaticResource V2TextSecondaryBrush}" />
+                    <TextBlock
+                        x:Name="txtSubUpdated"
+                        Margin="6,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="15"
+                        Foreground="{StaticResource V2TextPrimaryBrush}"
+                        Text="{Binding ProfilesViewModel.SelectedSub.UpdateTime, Converter={StaticResource V2TimestampConverter}}" />
+                </StackPanel>
+
+                <!--  Configurations card  -->
+                <Border
+                    Margin="0,16,0,0"
+                    Background="{StaticResource V2SurfaceDarkBrush}"
+                    ClipToBounds="True"
+                    CornerRadius="20">
+                    <StackPanel>
+                        <Button
+                            x:Name="btnToggleConfigs"
+                            Theme="{StaticResource V2SectionHeaderTheme}"
+                            Click="BtnToggleConfigs_Click">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    FontSize="17"
+                                    FontWeight="Medium"
+                                    Foreground="{StaticResource V2TextPrimaryBrush}"
+                                    Text="CONFIGURATIONS" />
+                                <PathIcon
+                                    x:Name="iconConfigChevron"
+                                    Grid.Column="1"
+                                    Width="26"
+                                    Height="26"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Data="{x:Static common:V2Icons.ChevronDown}"
+                                    Foreground="{StaticResource V2AccentBrush}" />
+                            </Grid>
+                        </Button>
+
+                        <StackPanel x:Name="configListPanel">
+                            <Border Height="1" Background="{StaticResource V2DividerBrush}" />
+                            <ListBox
+                                x:Name="lstProfiles"
+                                Padding="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemContainerTheme="{StaticResource V2ProfileItemTheme}"
+                                ItemsSource="{Binding ProfilesViewModel.ProfileItems}"
+                                SelectedItem="{Binding ProfilesViewModel.SelectedProfile, Mode=TwoWay}"
+                                SelectionChanged="LstProfiles_SelectionChanged"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ProfileItemModel">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Grid
+                                                        Width="26"
+                                                        Height="18"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center">
+                                                        <PathIcon
+                                                            Width="16"
+                                                            Height="16"
+                                                            HorizontalAlignment="Left"
+                                                            VerticalAlignment="Center"
+                                                            Data="{x:Static common:V2Icons.Earth}"
+                                                            Foreground="{StaticResource V2TextMutedBrush}" />
+                                                        <Image
+                                                            Height="16"
+                                                            MaxWidth="25"
+                                                            HorizontalAlignment="Left"
+                                                            VerticalAlignment="Center"
+                                                            Stretch="Uniform">
+                                                            <Image.Source>
+                                                                <MultiBinding Converter="{StaticResource V2FlagConverter}">
+                                                                    <Binding Path="IpInfo" />
+                                                                    <Binding Path="Remarks" />
+                                                                </MultiBinding>
+                                                            </Image.Source>
+                                                        </Image>
+                                                    </Grid>
+                                                    <TextBlock
+                                                        MaxWidth="250"
+                                                        VerticalAlignment="Center"
+                                                        FontSize="18"
+                                                        Foreground="{StaticResource V2TextPrimaryBrush}"
+                                                        Text="{Binding Remarks, Converter={StaticResource V2RemarksConverter}}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <TextBlock
+                                                    Margin="34,3,0,0"
+                                                    FontSize="14"
+                                                    Foreground="{StaticResource V2RowSubtitleBrush}">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding Converter="{StaticResource V2ProtocolConverter}">
+                                                            <Binding Path="ConfigType" />
+                                                            <Binding Path="Network" />
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+
+                                            <Grid
+                                                Grid.Column="1"
+                                                Margin="8,0,0,0"
+                                                VerticalAlignment="Center"
+                                                RowDefinitions="Auto,Auto">
+                                                <TextBlock
+                                                    Grid.Row="0"
+                                                    HorizontalAlignment="Right"
+                                                    FontSize="15"
+                                                    Foreground="{Binding Delay, Converter={StaticResource V2DelayBrushConverter}}"
+                                                    Text="{Binding DelayVal, Converter={StaticResource V2DelayTextConverter}}" />
+                                                <StackPanel
+                                                    Grid.Row="1"
+                                                    Margin="0,2,0,0"
+                                                    HorizontalAlignment="Right"
+                                                    Orientation="Horizontal">
+                                                    <Button
+                                                        Theme="{StaticResource V2RowIconButtonTheme}"
+                                                        Click="BtnRowQr_Click"
+                                                        ToolTip.Tip="Share / QR code">
+                                                        <PathIcon
+                                                            Width="24"
+                                                            Height="24"
+                                                            Data="{x:Static common:V2Icons.Qrcode}"
+                                                            Foreground="White" />
+                                                    </Button>
+                                                    <Button
+                                                        Theme="{StaticResource V2RowIconButtonTheme}"
+                                                        Click="BtnRowInfo_Click"
+                                                        ToolTip.Tip="Edit configuration">
+                                                        <PathIcon
+                                                            Width="26"
+                                                            Height="26"
+                                                            Data="{x:Static common:V2Icons.InformationOutline}"
+                                                            Foreground="White" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock
+                                x:Name="txtEmpty"
+                                Margin="18,8,18,22"
+                                HorizontalAlignment="Center"
+                                FontSize="14"
+                                Foreground="{StaticResource V2TextMutedBrush}"
+                                IsVisible="{Binding ProfilesViewModel.ProfileItems.Count, Converter={StaticResource V2ZeroToTrueConverter}}"
+                                Text="No configurations in this group" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  "+" menu  -->
+        <Popup
+            x:Name="popPlus"
+            HorizontalOffset="-84"
+            IsLightDismissEnabled="True"
+            Placement="BottomEdgeAlignedRight"
+            PlacementTarget="{Binding #btnPlus}"
+            VerticalOffset="2">
+            <Border
+                Width="309"
+                Margin="12"
+                Padding="6"
+                Background="{StaticResource V2MenuBgBrush}"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                BoxShadow="0 8 24 0 #99000000"
+                CornerRadius="10">
+                <StackPanel>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuImportClipboard_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.ContentCopy}"
+                                Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="Import config from Clipboard"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnManualSub_Click">
+                        <Grid ColumnDefinitions="30,*,Auto">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.Pencil}"
+                                Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="Type manually"
+                                TextTrimming="CharacterEllipsis" />
+                            <PathIcon
+                                Grid.Column="2"
+                                Width="8"
+                                Height="12"
+                                Margin="10,0,2,0"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.ChevronRight}"
+                                Foreground="{StaticResource V2AccentBrush}" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuImportLocal_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.FolderOpenOutline}"
+                                Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="Import config from locally"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnQrSub_Click">
+                        <Grid ColumnDefinitions="30,*,Auto">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.Qrcode}"
+                                Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="Import config from QRcode"
+                                TextTrimming="CharacterEllipsis" />
+                            <PathIcon
+                                Grid.Column="2"
+                                Width="8"
+                                Height="12"
+                                Margin="10,0,2,0"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.ChevronRight}"
+                                Foreground="{StaticResource V2AccentBrush}" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnCustomSub_Click">
+                        <Grid ColumnDefinitions="30,*,Auto">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.Tune}"
+                                Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="Custom config"
+                                TextTrimming="CharacterEllipsis" />
+                            <PathIcon
+                                Grid.Column="2"
+                                Width="8"
+                                Height="12"
+                                Margin="10,0,2,0"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.ChevronRight}"
+                                Foreground="{StaticResource V2AccentBrush}" />
+                        </Grid>
+                    </Button>
+                    <Border
+                        Height="1"
+                        Margin="10,4"
+                        Background="{StaticResource V2DividerBrush}" />
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuAddSub_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Data="{x:Static common:V2Icons.BookPlusOutline}"
+                                Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="Add subscription"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!--  Type manually submenu  -->
+        <Popup x:Name="popManual" IsLightDismissEnabled="True">
+            <Border
+                Width="200"
+                Margin="12"
+                Padding="6"
+                Background="{StaticResource V2MenuBgBrush}"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                BoxShadow="0 8 24 0 #99000000"
+                CornerRadius="10">
+                <StackPanel>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="vmess">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="VMess" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="vless">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="VLESS" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="shadowsocks">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Shadowsocks" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="trojan">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Trojan" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="hysteria2">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Hysteria2" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="tuic">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="TUIC" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="wireguard">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="WireGuard" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="socks">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="SOCKS" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="http">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="HTTP" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="anytls">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="AnyTLS" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="ManualProtocol_Click" CommandParameter="naive">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Server}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Naive" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!--  QR submenu  -->
+        <Popup x:Name="popQr" IsLightDismissEnabled="True">
+            <Border
+                Width="268"
+                Margin="12"
+                Padding="6"
+                Background="{StaticResource V2MenuBgBrush}"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                BoxShadow="0 8 24 0 #99000000"
+                CornerRadius="10">
+                <StackPanel>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnQrScreen_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.QrcodeScan}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Scan QR code on the screen" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnQrImage_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.FileDocumentOutline}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Scan QR code in the image" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!--  Custom config submenu  -->
+        <Popup x:Name="popCustom" IsLightDismissEnabled="True">
+            <Border
+                Width="264"
+                Margin="12"
+                Padding="6"
+                Background="{StaticResource V2MenuBgBrush}"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                BoxShadow="0 8 24 0 #99000000"
+                CornerRadius="10">
+                <StackPanel>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnCustomServer_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Wrench}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Custom server" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnCustomPolicy_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Cogs}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Policy group" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnCustomChain_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.LinkVariant}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Proxy chain" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="BtnCustomOutbound_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.FileCodeOutline}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Custom outbound" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!--  "⋮" more menu  -->
+        <Popup
+            x:Name="popMore"
+            HorizontalOffset="4"
+            IsLightDismissEnabled="True"
+            Placement="BottomEdgeAlignedRight"
+            PlacementTarget="{Binding #btnMore}"
+            VerticalOffset="2">
+            <Border
+                Width="352"
+                Margin="12"
+                Padding="6"
+                Background="{StaticResource V2MenuBgBrush}"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                BoxShadow="0 8 24 0 #99000000"
+                CornerRadius="10">
+                <StackPanel>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuRestart_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Refresh}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Service restart" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuDeleteAll_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.DeleteSweepOutline}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Delete all config" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuDeleteDuplicate_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ContentDuplicate}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Delete duplicate config" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuDeleteInvalid_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.FilterRemove}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Delete invalid config (Test first)" />
+                        </Grid>
+                    </Button>
+                    <Border
+                        Height="1"
+                        Margin="10,4"
+                        Background="{StaticResource V2DividerBrush}" />
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuExportClipboard_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.FileExportOutline}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Export non-custom configs to clipboard" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuTcpingAll_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.TimerOutline}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Tcp ping all configurations" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuRealPingAll_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Speedometer}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Real delay all configurations" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuSortByResult_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.SortVariant}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Sorting by test results" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuClearTestResults_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.BookmarkRemoveOutline}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Clear test results" />
+                        </Grid>
+                    </Button>
+                    <Button Theme="{StaticResource V2MenuRowTheme}" Click="MenuUpdateSubs_Click">
+                        <Grid ColumnDefinitions="30,*">
+                            <PathIcon Grid.Column="0" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Sync}" Foreground="{StaticResource V2TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Update subscriptions" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!--  Subscription groups popup  -->
+        <Popup
+            x:Name="popGroups"
+            IsLightDismissEnabled="True"
+            Placement="BottomEdgeAlignedLeft"
+            PlacementTarget="{Binding #btnSubCard}"
+            VerticalOffset="2">
+            <Border
+                Width="300"
+                MaxHeight="420"
+                Margin="12"
+                Padding="6"
+                Background="{StaticResource V2MenuBgBrush}"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                BoxShadow="0 8 24 0 #99000000"
+                CornerRadius="10">
+                <ScrollViewer
+                    x:Name="groupsScroll"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="stackGroups" />
+                </ScrollViewer>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

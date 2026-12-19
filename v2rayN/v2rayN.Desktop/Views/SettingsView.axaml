@@ -1,0 +1,194 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.SettingsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:v2rayN.Desktop.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:MainWindowViewModel"
+    Background="{StaticResource V2BgBrush}"
+    d:DesignHeight="860"
+    d:DesignWidth="460"
+    mc:Ignorable="d">
+
+    <Grid Background="{StaticResource V2BgBrush}" RowDefinitions="Auto,*">
+        <Border Grid.Row="0" Height="56" Background="{StaticResource V2TopBarBrush}">
+            <TextBlock
+                Margin="20,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                FontSize="20"
+                FontWeight="Medium"
+                Foreground="{StaticResource V2TextPrimaryBrush}"
+                Text="Settings" />
+        </Border>
+
+        <ScrollViewer
+            x:Name="settingsScroll"
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                MaxWidth="560"
+                Margin="16,14,16,26">
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="16,12"
+                    Background="{StaticResource V2SurfaceBrush}"
+                    CornerRadius="14">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon
+                            Grid.Column="0"
+                            Width="21"
+                            Height="21"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Data="{x:Static common:V2Icons.RouterWireless}"
+                            Foreground="{StaticResource V2AccentBrush}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="15"
+                                Foreground="{StaticResource V2TextPrimaryBrush}"
+                                Text="TUN mode" />
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                FontSize="12"
+                                Foreground="{StaticResource V2TextMutedBrush}"
+                                Text="Route all system traffic through the core (requires administrator)"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleButton
+                            x:Name="togEnableTun"
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding StatusBarViewModel.EnableTun, Mode=TwoWay}"
+                            Theme="{StaticResource V2SwitchTheme}" />
+                    </Grid>
+                </Border>
+
+                <TextBlock
+                    Margin="4,14,0,8"
+                    FontSize="13"
+                    Foreground="{StaticResource V2TextSecondaryBrush}"
+                    Text="GENERAL" />
+
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnSubSetting_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.BookClockOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Subscriptions" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnRouting_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ArrowDecisionOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Routing" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnDns_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.DnsOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="DNS" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnOption_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.TuneVariant}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Core &amp; app settings" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnFullConfig_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.FileCodeOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Full config template" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnHotkeys_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.KeyboardOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Global hotkeys" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+
+                <TextBlock
+                    Margin="4,14,0,8"
+                    FontSize="13"
+                    Foreground="{StaticResource V2TextSecondaryBrush}"
+                    Text="APPEARANCE &amp; DATA" />
+
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnAppearance_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.PaletteOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Appearance" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnBackup_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.BackupRestore}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Backup and restore" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnMessages_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.MessageTextOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Messages &amp; logs" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnCheckUpdate_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Update}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Check update" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnOpenFolder_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.FolderOpenOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Open data folder" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnClearStatistics_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.DeleteSweepOutline}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Clear traffic statistics" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" IsVisible="{Binding BlIsWindows}" Click="BtnRebootAdmin_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ShieldCheck}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Restart as administrator" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+                <Button Theme="{StaticResource V2SettingsRowTheme}" Click="BtnExit_Click">
+                    <Grid ColumnDefinitions="34,*,Auto">
+                        <PathIcon Grid.Column="0" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{x:Static common:V2Icons.Power}" Foreground="{StaticResource V2AccentBrush}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" Foreground="{StaticResource V2TextPrimaryBrush}" Text="Exit v2rayN" />
+                        <PathIcon Grid.Column="2" Width="20" Height="20" VerticalAlignment="Center" Data="{x:Static common:V2Icons.ChevronRight}" Foreground="{StaticResource V2TextMutedBrush}" />
+                    </Grid>
+                </Button>
+
+                <TextBlock
+                    Margin="0,16,0,0"
+                    HorizontalAlignment="Center"
+                    FontSize="12"
+                    Foreground="{StaticResource V2TextMutedBrush}"
+                    Text="v2rayN 7.25.4 · v2 Tun style UI" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -4,6 +4,17 @@ All notable changes to **v2rayN · v2 Tun UI** are documented here.
 
 ## [7.25.4-v2tun.1] - 2026-12-15
 
+Linux (Debian/Ubuntu/Kali) edition added on 2026-12-19.
+
+### Added (Linux edition)
+
+- Avalonia port of the v2 Tun UI in `v2rayN/v2rayN.Desktop`: dark shell with Connection and Settings pages, Configuration list with country flags, latency, protocol labels, QR/share/edit actions, `+` import menu, `⋮` maintenance menu, subscription groups popup and smooth wheel scrolling.
+- Debian package `v2rayn-v2tun_7.25.4+v2tun1_amd64.deb` (95 MB) bundling Xray, sing-box and mihomo cores plus geo databases and `srss` rules.
+- Linux settings dialect: TUN mode sudo-password prompt, GNOME/XFCE/KDE system proxy, QR screen capture through desktop screenshot tools, dark Appearance dialog and compact dark dialogs for Backup/Restore, Messages, Check Update and sudo password input.
+- New build and packaging scripts: `build-v2tun-linux.sh` and `package-debian-v2tun.sh`; Persian documentation in `README-Linux.md`.
+- Installed-mode data redirection to `~/.local/share/v2rayN` via `NotStoreConfigHere.txt`, with fallback when `~/.local/share` does not exist yet.
+
+
 First public GitHub release of the v2 Tun UI edition, built on v2rayN 7.25.4.
 
 ### Added

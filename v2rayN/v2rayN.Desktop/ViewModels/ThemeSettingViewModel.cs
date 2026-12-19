@@ -30,6 +30,19 @@ public partial class ThemeSettingViewModel : MyReactiveObject
 
     private void BindingUI()
     {
+        if (_config.UiItem.CurrentTheme.IsNullOrEmpty())
+        {
+            _config.UiItem.CurrentTheme = nameof(ETheme.Dark);
+        }
+        if (_config.UiItem.CurrentFontSize < Global.MinFontSize)
+        {
+            _config.UiItem.CurrentFontSize = 13;
+        }
+        if (_config.UiItem.CurrentLanguage.IsNullOrEmpty())
+        {
+            _config.UiItem.CurrentLanguage = "en";
+        }
+
         CurrentTheme = _config.UiItem.CurrentTheme;
         CurrentFontSize = _config.UiItem.CurrentFontSize;
         CurrentLanguage = _config.UiItem.CurrentLanguage;
